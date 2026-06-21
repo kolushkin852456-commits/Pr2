@@ -15,46 +15,61 @@
     git init
 
 Пример:
-    mkdir MyProject
-    cd MyProject
-    git init
+```bush
+mkdir MyProject
+cd MyProject
+git init
+```
 
 ### 2. Проверка статуса
     git status
 
 Пример:
-    git status
-    # Вывод: On branch main, nothing to commit
+```bush
+ git status
+ On branch main
+ Your branch is up to date with 'origin/main'.
+
+ nothing to commit, working tree clean
+```
 
 ### 3. Добавление файлов в индекс
     git add <файл>
     git add .
 
 Пример:
-    git add README.md
-    git add .
-
+```
+git add README.md
+git add.
+```
 ### 4. Создание коммита
     git commit -m "Описание изменений"
 
 Пример:
+```bush
     git commit -m "Добавить README"
-
+```
 ### 5. Просмотр истории
     git log
     git log --oneline
 
 Пример:
-    git log --oneline
-    # a1b2c3d Добавить README
+```bush
+   git log --oneline
+   # 460e790 (HEAD -> main, origin/main) Добавить полный текст инструкции с локальным и удаленным Git
+   a4cc9fc Добавить базовую структуру документа и описание регистрации в GitHub
 
+
+```
 ### 6. Отмена изменений
     git restore <файл>
     git reset --soft HEAD~1
 
 Пример:
+```bush
     git restore README.md
     git reset --soft HEAD~1
+```
 
 ### 7. Работа с ветками
     git branch
@@ -63,16 +78,19 @@
     git checkout -b <имя>
 
 Пример:
+```bash
     git branch feature/login
     git checkout feature/login
     git checkout -b feature/profile
-
+```
 ### 8. Слияние веток
     git merge <ветка>
 
 Пример:
+```bush
     git checkout main
     git merge feature/login
+```
 
 ## Работа с удаленным Git и форками
 
@@ -80,24 +98,29 @@
     git remote add origin https://github.com/username/repo.git
 
 Пример:
+```bush
     git remote add origin https://github.com/Sergey/Pr2.git
     git remote -v
-
+```
 ### 2. Отправка изменений
     git push origin <ветка>
     git push -u origin main
 
 Пример:
+```bush
     git push -u origin main
     git push origin feature/login
+```
 
 ### 3. Получение изменений
     git fetch origin
     git pull origin <ветка>
 
 Пример:
+```bush
     git fetch origin
     git pull origin main
+```
 
 ### 4. Клонирование репозитория
     git clone <url>
@@ -127,26 +150,33 @@
     cd имя-репозитория
 
 Пример:
+```bush
     git clone https://github.com/Sergey/NoteApp.git
     cd NoteApp
+```
 
 ### Шаг 3. Добавление upstream
     git remote add upstream https://github.com/ОРИГИНАЛ/имя.git
     git remote -v
+    
 
 Пример:
+```bush
     git remote add upstream https://github.com/vpboldyreva/NoteApp.git
     git remote -v
+```
 
 ### Шаг 4. Синхронизация с оригиналом
     git fetch upstream
     git merge upstream/main
 
 Пример:
+```bush
     git fetch upstream
     git checkout main
     git merge upstream/main
     git push origin main
+```
 
 ### Шаг 5. Создание Pull Request
 1. Внесите изменения в свой форк
@@ -154,8 +184,8 @@
 3. На GitHub нажмите Compare & pull request
 4. Опишите изменения и нажмите Create pull request
 
-## Типичный workflow с форком
-
+## Работа с форком
+```bush
     # 1. Клонировать форк
     git clone https://github.com/ваш_аккаунт/repo.git
     cd repo
@@ -180,3 +210,4 @@
     git checkout main
     git merge upstream/main
     git push origin main
+```
